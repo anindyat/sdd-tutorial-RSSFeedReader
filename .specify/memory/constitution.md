@@ -1,50 +1,81 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: unratified scaffold -> 1.0.0
+- Modified principles: scaffold placeholders -> five project principles
+- Added sections: Security and Technology Constraints; Development Workflow and Quality Gates
+- Removed sections: none
+- Follow-up TODOs: Confirm the original ratification date.
+-->
+
+# RSS Feed Reader Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Security by Design
+All application behavior MUST treat user-supplied feed URLs and remote feed content as
+untrusted input. Network operations MUST use bounded timeouts and explicit error handling.
+Any future rich feed content MUST be sanitized before rendering. Secrets MUST NOT be stored
+in source control, client-side configuration, or logs. These rules protect users as the
+proof of concept grows into a networked application.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Maintainable Separation of Concerns
+Backend code MUST own subscription and feed operations, while the Blazor frontend MUST own
+user interaction and presentation. New behavior MUST be placed in the smallest component
+with clear responsibility, and public contracts MUST remain explicit. This preserves the
+planned ASP.NET Core API and Blazor WebAssembly boundary and enables incremental growth.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Verifiable Quality
+Every feature MUST have acceptance checks derived from its requirements. Changes to
+subscription behavior MUST cover adding a URL and displaying the updated list; changes to
+feed operations MUST cover success and failure paths. A change MUST pass the applicable
+build, test, and local integration checks before it is considered complete. This keeps the
+rapid MVP approach observable rather than dependent on manual optimism.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Incremental Scope
+The MVP MUST remain limited to adding feed subscriptions and displaying the subscription
+list. Feed fetching, persistence, removal, polling, and advanced presentation MUST be
+introduced only as explicitly approved follow-on scope. Each increment MUST preserve
+working existing behavior and document any contract or configuration change. This keeps
+delivery fast without allowing accidental complexity to define the product.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Clear, Sustainable Code
+Code MUST favor straightforward implementations, meaningful names, and focused changes
+over speculative abstractions. Diagnostics MUST make failed API communication and startup
+configuration identifiable without exposing sensitive data. Dependencies MUST have a
+documented purpose and remain compatible with the ASP.NET Core and Blazor technology
+choices. These constraints keep the local proof of concept understandable and ready for
+future production-oriented work.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Security and Technology Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+The project MUST use the documented ASP.NET Core Web API and Blazor WebAssembly split unless
+an amendment records the reason for changing it. Local development MUST keep backend and
+frontend ports, API base URL, and CORS configuration consistent. The frontend MUST NOT
+embed credentials or server-only secrets. Remote feed access MUST be treated as an
+external dependency and MUST fail in a user-visible, non-sensitive way.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow and Quality Gates
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Work MUST proceed from a written requirement to an implementation and a focused validation
+check. Before local acceptance, developers MUST verify that the backend starts, the
+frontend starts, configuration points to the correct API, CORS permits the frontend origin,
+and the browser reports no connection errors. Reviews MUST check scope, security handling,
+maintainability, and test evidence. Documentation MUST be updated when behavior,
+configuration, or supported scope changes.
 
 ## Governance
 <!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution is the governing standard for project decisions. Amendments MUST be
+proposed with the changed principles or rules, rationale, affected artifacts, and any
+migration or follow-up work. The amendment MUST be reviewed before implementation and
+committed with the constitution change. Every feature review MUST verify compliance with
+the principles and quality gates; any exception MUST be documented with an owner and an
+expiry or replacement plan.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Constitution versions use semantic versioning: MAJOR for incompatible governance changes
+or removed obligations, MINOR for new principles or materially expanded obligations, and
+PATCH for clarifications and non-semantic wording changes. Compliance MUST be reviewed at
+each feature review and whenever the technology stack or delivery scope changes.
+
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): confirm original adoption date | **Last Amended**: 2026-08-24
