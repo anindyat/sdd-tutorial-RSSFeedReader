@@ -95,7 +95,9 @@ backend/
   ├── Controllers/
   ├── Models/
   ├── Services/
-  └── Tests/
+
+backend/RSSFeedReader.Api.Tests/
+└── subscription service and API contract tests
 
 frontend/
 └── RSSFeedReader.UI/

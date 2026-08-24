@@ -1,0 +1,51 @@
+@page "/"
+@inject SubscriptionClient Client
+
+<PageTitle>Subscriptions</PageTitle>
+
+<h1>Subscriptions</h1>
+
+<EditForm Model="this" OnValidSubmit="AddSubscription">
+    <div class="input-group mb-3">
+        <InputText class="form-control" @bind-Value="url" placeholder="Feed URL" aria-label="Feed URL" />
+        <button class="btn btn-primary" type="submit">Add subscription</button>
+    </div>
+</EditForm>
+
+@if (subscriptions.Count == 0)
+{
+    <p>No subscriptions yet.</p>
+}
+else
+{
+    <ul class="list-group" aria-label="Subscriptions">
+        @foreach (var subscription in subscriptions)
+        {
+            <li class="list-group-item">@subscription.Url</li>
+        }
+    </ul>
+}
+
+@code {
+    private string url = string.Empty;
+    private List<Subscription> subscriptions = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        subscriptions = await Client.GetAllAsync();
+    }
+
+    private async Task AddSubscription()
+    {
+        if (string.IsNullOrWhiteSpace(url))
+        {
+            return;
+        }
+
+        if (await Client.AddAsync(url))
+        {
+            subscriptions = await Client.GetAllAsync();
+            url = string.Empty;
+        }
+    }
+}

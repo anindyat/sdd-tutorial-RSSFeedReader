@@ -19,16 +19,16 @@ validation.
 
 ## Phase 1: Setup
 
-- [ ] T001 Create the backend and frontend project structure from the plan in `backend/` and `frontend/`
-- [ ] T002 [P] Create the solution and project configuration files in `RSSFeedReader.sln`, `backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj`, and `frontend/RSSFeedReader.UI/RSSFeedReader.UI.csproj`
-- [ ] T003 [P] Add local launch and API configuration in `backend/RSSFeedReader.Api/Properties/launchSettings.json`, `frontend/RSSFeedReader.UI/Properties/launchSettings.json`, and `frontend/RSSFeedReader.UI/wwwroot/appsettings.json`
+- [X] T001 Create the backend and frontend project structure from the plan in `backend/` and `frontend/`
+- [X] T002 [P] Create the solution and project configuration files in `RSSFeedReader.slnx`, `backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj`, `backend/RSSFeedReader.Api.Tests/RSSFeedReader.Api.Tests.csproj`, and `frontend/RSSFeedReader.UI/RSSFeedReader.UI.csproj`
+- [X] T003 [P] Add local launch and API configuration in `backend/RSSFeedReader.Api/Properties/launchSettings.json`, `frontend/RSSFeedReader.UI/Properties/launchSettings.json`, and `frontend/RSSFeedReader.UI/wwwroot/appsettings.json`
 
 ## Phase 2: Foundational
 
-- [ ] T004 Configure the backend service registration, JSON behavior, CORS policy, and startup pipeline in `backend/RSSFeedReader.Api/Program.cs`
-- [ ] T005 [P] Configure the frontend HTTP client and application startup in `frontend/RSSFeedReader.UI/Program.cs`
-- [ ] T006 [P] Remove template demo pages and navigation entries from `frontend/RSSFeedReader.UI/Pages/` and `frontend/RSSFeedReader.UI/Layout/NavMenu.razor`, leaving one root subscriptions route
-- [ ] T007 Verify the clean backend and frontend builds after foundational setup using the commands in `specs/001-mvp-rss-subscriptions/quickstart.md` and the project files in `backend/` and `frontend/`
+- [X] T004 Configure the backend service registration, JSON behavior, CORS policy, and startup pipeline in `backend/RSSFeedReader.Api/Program.cs`
+- [X] T005 [P] Configure the frontend HTTP client and application startup in `frontend/RSSFeedReader.UI/Program.cs`
+- [X] T006 [P] Remove template demo pages and navigation entries from `frontend/RSSFeedReader.UI/Pages/` and `frontend/RSSFeedReader.UI/Layout/NavMenu.razor`, leaving one root subscriptions route
+- [X] T007 Verify the clean backend and frontend builds after foundational setup using the commands in `specs/001-mvp-rss-subscriptions/quickstart.md` and the project files in `backend/` and `frontend/`
 
 ## Phase 3: User Story 1 - Add and View Subscriptions (Priority: P1)
 
@@ -41,25 +41,25 @@ and submit a duplicate URL and confirm it is displayed as a separate entry.
 
 ### Tests for User Story 1
 
-- [ ] T008 [P] [US1] Add unit tests for append, insertion order, duplicate entries, and empty-value behavior in `backend/RSSFeedReader.Api/Tests/SubscriptionServiceTests.cs`
-- [ ] T009 [P] [US1] Add API contract tests for list, successful add, and empty submission responses in `backend/RSSFeedReader.Api/Tests/SubscriptionApiTests.cs`
-- [ ] T010 [P] [US1] Add browser acceptance coverage for add-and-list, empty submission, duplicate submission, and no-feed-fetch behavior in `frontend/RSSFeedReader.UI/Tests/SubscriptionAcceptanceTests.cs`
+- [X] T008 [P] [US1] Add unit tests for append, insertion order, duplicate entries, and empty-value behavior in `backend/RSSFeedReader.Api.Tests/SubscriptionServiceTests.cs`
+- [X] T009 [P] [US1] Add API contract tests for list, successful add, and empty submission responses in `backend/RSSFeedReader.Api.Tests/SubscriptionApiTests.cs`
+- [X] T010 [P] [US1] Add browser acceptance coverage for add-and-list, empty submission, duplicate submission, and no-feed-fetch behavior in `frontend/RSSFeedReader.UI/Tests/` and validate it through the browser flow in `specs/001-mvp-rss-subscriptions/quickstart.md`
 
 ### Implementation for User Story 1
 
-- [ ] T011 [US1] Define the subscription and request/response models in `backend/RSSFeedReader.Api/Models/Subscription.cs` and `backend/RSSFeedReader.Api/Models/SubscriptionRequest.cs`
-- [ ] T012 [US1] Implement the session-scoped ordered subscription service in `backend/RSSFeedReader.Api/Services/SubscriptionService.cs`
-- [ ] T013 [US1] Expose `GET /api/subscriptions` and `POST /api/subscriptions` with empty-input handling in `backend/RSSFeedReader.Api/Controllers/SubscriptionsController.cs`
-- [ ] T014 [US1] Implement the subscription API client in `frontend/RSSFeedReader.UI/Services/SubscriptionClient.cs`
-- [ ] T015 [US1] Implement the subscriptions page input, submit interaction, and ordered list display in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
-- [ ] T016 [US1] Update frontend navigation and root routing to expose the subscriptions page in `frontend/RSSFeedReader.UI/Layout/NavMenu.razor` and `frontend/RSSFeedReader.UI/App.razor`
-- [ ] T017 [US1] Run the unit, API contract, and browser acceptance checks and resolve failures in `backend/RSSFeedReader.Api/Tests/` and `frontend/RSSFeedReader.UI/Tests/`
+- [X] T011 [US1] Define the subscription and request/response models in `backend/RSSFeedReader.Api/Models/Subscription.cs` and `backend/RSSFeedReader.Api/Models/SubscriptionRequest.cs`
+- [X] T012 [US1] Implement the session-scoped ordered subscription service in `backend/RSSFeedReader.Api/Services/SubscriptionService.cs`
+- [X] T013 [US1] Expose `GET /api/subscriptions` and `POST /api/subscriptions` with empty-input handling in `backend/RSSFeedReader.Api/Controllers/SubscriptionsController.cs`
+- [X] T014 [US1] Implement the subscription API client in `frontend/RSSFeedReader.UI/Services/SubscriptionClient.cs`
+- [X] T015 [US1] Implement the subscriptions page input, submit interaction, and ordered list display in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
+- [X] T016 [US1] Update frontend navigation and root routing to expose the subscriptions page in `frontend/RSSFeedReader.UI/Layout/NavMenu.razor` and `frontend/RSSFeedReader.UI/App.razor`
+- [X] T017 [US1] Run the unit, API contract, and browser acceptance checks and resolve failures in `backend/RSSFeedReader.Api.Tests/` and `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
 
 ## Phase 4: Polish and Cross-Cutting Concerns
 
-- [ ] T018 [P] Review diagnostics and error responses in `backend/RSSFeedReader.Api/` to ensure empty submissions and failures expose no server internals
-- [ ] T019 [P] Verify API base URL, frontend origin, ports, and CORS settings across `backend/RSSFeedReader.Api/Properties/launchSettings.json`, `frontend/RSSFeedReader.UI/Properties/launchSettings.json`, and `frontend/RSSFeedReader.UI/wwwroot/appsettings.json`
-- [ ] T020 Run the complete validation flow in `specs/001-mvp-rss-subscriptions/quickstart.md` and record MVP acceptance results in `specs/001-mvp-rss-subscriptions/quickstart.md`
+- [X] T018 [P] Review diagnostics and error responses in `backend/RSSFeedReader.Api/` to ensure empty submissions and failures expose no server internals
+- [X] T019 [P] Verify API base URL, frontend origin, ports, and CORS settings across `backend/RSSFeedReader.Api/Properties/launchSettings.json`, `frontend/RSSFeedReader.UI/Properties/launchSettings.json`, and `frontend/RSSFeedReader.UI/wwwroot/appsettings.json`
+- [X] T020 Run the complete validation flow in `specs/001-mvp-rss-subscriptions/quickstart.md` and record MVP acceptance results in `specs/001-mvp-rss-subscriptions/quickstart.md`
 
 ## Dependencies and Execution Order
 

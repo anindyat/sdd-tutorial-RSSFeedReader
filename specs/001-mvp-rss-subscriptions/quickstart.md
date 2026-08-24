@@ -54,3 +54,15 @@ Use the operations in [contracts/api.md](contracts/api.md) to verify that:
 - An empty submission returns `400 Bad Request` and leaves the list unchanged.
 
 The entity rules are documented in [data-model.md](data-model.md).
+
+## Validation Results
+
+Validated on 2026-08-24:
+
+- Backend and frontend builds completed successfully.
+- Backend unit and API tests passed: 7 tests, 0 failures.
+- API checks passed: valid add returned `201`, list returned `200`, and empty add returned
+	`400` without changing the list.
+- Browser check passed: the subscriptions page loaded, a URL was submitted, and the URL
+	appeared as a distinct list entry.
+- No feed retrieval or feed item rendering occurred during the MVP check.
